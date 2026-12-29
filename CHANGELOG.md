@@ -2,6 +2,96 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-28 — Face unlock and TouchFeature
+
+- Restored the stock trusted VM autostart value and added the OEM VM to the ODM autostart list. MiFace enrollment requires the trusted VM; the previous vendor-only `oemvm` value omitted it.
+- Restored all four stock ODM TouchFeature configuration files used for dynamic touch rates and GameTurbo input modes.
+
+## 2026-12-27 — Sensors, biometrics, audio and charging
+
+- Fixed locking, callbacks, queues, wakelock accounting, file descriptors and other resource cleanup in sensors v1/v2 and HalProxy; added poll error backoff and corrected rear light sensor activity tracking.
+- Hardened fingerprint lockout state, token conversion, HAL and session lifecycle, binder death handling, callbacks and UDFPS notifications; added missing headers.
+- Guarded the vibrator effect cache and file reads and added primitive effect mappings. Enabled HTPR node access through symlinks.
+- Synchronized eSIM and IFAA service access, checked mlipay `linkToDeath`, and corrected DSPVolumeSynchronizer receiver registration.
+- Added touch binder recovery and report-rate reapplication, MiSound/Dolby compatibility, D2 HDR handling and refresh-rate restoration for the appropriate user.
+- Added bypass charging state monitoring, a cutoff below 10% battery and effective charging vote handling in thermal; added `thermalscene_app` to the SELinux compatibility mapping.
+- Disabled DPM on CN devices and added LC3 to the audio configuration and the stock three-channel audio backend before vendor inheritance.
+- Added per-app thermal scene selection and fixed manual scene application and current scene reporting. Fixed compilation of touch report-rate retry handling.
+- Added a final OTA ZIP CRC check that fails the build if the archive is corrupt.
+
+The build check did not finish; audio, biometrics, sensors and charging have not yet been validated on the device after these changes.
+
+## 2026-12-26 — Kernel, audio and USB fixes
+
+- Made ext4 sysfs cleanup idempotent when KernelSU unregisters it before normal unmount, preventing duplicate removal of sysfs attributes.
+- Demoted normal audio pinctrl state and absent secondary touchscreen panel messages from error to debug.
+- Added an explicit camera-gesture component override to avoid the lock-screen camera resolver.
+- Mapped the invalid AGM AIDL mode to blocking and handled a Type-C partner disappearing during USB role lookup.
+- Added the TFA DSP header required for compilation and guarded WLAN TX partition setup until IPA contexts are ready.
+
+### Audio configuration and tree organization
+
+- Added stock call transmit noise suppression, microphone noise detection and audio zoom properties, together with video recording feature flags. Added the three-microphone LVACFS tuning files to the extraction list.
+- Extracted and installed all 12 stock three-microphone LVACFS calibration and control files into ODM.
+- Added the stock `sns_oem_shkcam.json` sensor configuration, which was referenced by `json.lst` but missing from the extracted blobs.
+- Added all 10 stock SM8850 GEX AI SR `.dlc` models to ODM so the display stack can find the 1x, 2x and 3x model assets.
+- Restored the NT72336 DualDPU capability and EMV display dimensions for Novatek D2.
+- Made the camera SHDR blob fixup safe to run again on an already patched blob.
+- Fixed rear light sensor fusion state, locking, invalid sample handling and lifecycle cleanup; sensor polling threads now start after derived sensor construction completes.
+- Updated the CN device name casing, made TouchReportRateService single-user, and declared the optional FrameMaster AIDL HAL in the compatibility matrix.
+- Completed HAL Power directory and symlink permissions, removed stale SELinux declarations, and stopped automatically enabling WLAN packet logging or calling the unavailable `conn_info` tool.
+- Declared the Xiaomi CIT sensor AIDL instance in its init service so init can track the service interface.
+- Added a device-owned mixer paths configuration and raised call/recording, headset and voice-assistant microphone gains.
+- Updated shared audio effect names to the framework AEC/NS names, assigned custom type UUIDs to OZO, LVACFS and MIWNS, and enabled noise suppression for voice recognition.
+- Added the OZO license blob and removed `mca_soc_limit.ko` and `sc7601.ko` from normal and recovery module load lists.
+- Updated `libwfdservice` fixups for audio common types V6 and the system `libaudiofoundation` library.
+- Grouped copied audio configurations under `configs/audio/odm` and `configs/audio/vendor` in the device and common trees, and updated the makefile paths.
+
+- `git diff --check` and makefile audio path checks passed; a ROM build and on-device validation have not been run yet.
+
+## 2026-12-23 — Audio engines, boot diagnostics and build fixes
+
+### Audio and XiaomiParts
+
+- Added the Bose scenario policy manager from lolipuru and integrated it with MiSound. Installed Myron's Bose policy and scenario configuration.
+- Added audio engine selection for Dolby, ViPER and combined processing. AudioFlinger now enforces the selected mode.
+- Improved LunarisDolby effect state tracking and service recovery. Fixed deferred effect parameter block sizing and reply validation in AudioFlinger and the client library.
+- Skipped telephony parameters on USB, remote-submix and Bluetooth auxiliary audio modules.
+
+### Device and security
+
+- Moved D2 service control to display configuration.
+- Added SELinux access for the power HAL to thermal and storage resources, and for the QTI init shell to search proc_sched.
+
+### Kernel and diagnostics
+
+- Corrected WLAN per-stream rate statistics. Moved routine IPA wakeups to debug logging, FocalTech informational messages to info, and routine MCA battery and charging messages to info.
+- Added first-stage init diagnostics and improved libmodprobe module-loading diagnostics.
+- Updated telephony handling of unknown physical channel bands and AIDL noinit values.
+
+### Build
+
+- Enabled aconfigd sockets for cp2a and corrected versioned kernel platform paths in Infinity build rules.
+- Declared Soong header cleanup tool dependencies and included Infinity configuration for Infinity products.
+
+### Validation
+
+- Telephony, libaudioflinger and libaudioclient module builds passed during development. Full ROM and kernel builds and device verification of audio switching, combined processing and boot behavior remain pending.
+
+## 2026-12-21 — Audio and XiaomiParts integration
+
+- Restored LunarisDolby Atmos, AIDL DMS and device DAX tuning while retaining MiSound and Dolby Vision.
+- Added ViPER4Android-Miuix 2.1.2.3 and the ViPERFX_RE 2.1.2 AIDL driver. Prebuilts live in the vendor tree, with audio routing and SELinux integration in sm8850-common.
+- Consolidated MiSound, ThermalScene and VisDisplay into XiaomiParts.
+- Moved the Novatek display service prebuilts to vendor and kept d2_qservice_ctl sources in sm8850-common. Moved the power extension to configs/power.
+- Module builds and SELinux checks passed. Device testing of the merged services remains pending.
+
+## 2026-12-19 — Charging thermal updates
+
+- Ported K90PM MCA thermal level and sysfs fixes, the optional closed-loop temperature cutoff, and the charging thermal failsafe with 100W SIC support.
+- Original author NullCode1337 retained in `sm8850` commits `2cd306d3834b`, `3db38f116e9a` and `78f355b52fb5`. Local thermal bounds checks were retained.
+- Clang syntax checking passed for the thermal source using prepared ARM64 headers. Full kernel build and charging tests on the device remain pending.
+
 ## 2026-12-18 — Camera, audio, kernel 6.12 and device integration
 
 This summary covers the active changes since the December 5 entry. Reverted
