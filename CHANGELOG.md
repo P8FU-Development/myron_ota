@@ -2,6 +2,18 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-31 — MiFace, audio, kernel and power management
+
+- Configured early trusted VM registration, VM autostart and the MiFace preview aspect ratio. Applied the existing MiFace blob fixup for the non-secure camera and WEAK biometric strength; removed Mink/MIEV permissions added for the secure path. Face enrollment and operation still require device testing.
+- Disabled duplicate legacy RIL delivery of QCRIL OEM indications and allowed dumpstate to read the subsystem property.
+- Fixed MiSound effect switching and deferred Dolby updates during route changes; skipped the unsupported Cirrus A2H call, handled a zero Codec2 metadata offset and disabled unsupported HE-AAC PS and LPCM recorder capabilities.
+- Lowered the optional ACDB delta-manager diagnostic to debug in source and in the matching extracted blob.
+- Fixed expired alarmtimer durations, SPI runtime PM, bwmon threshold clamping and the vibrator ready state after stopping without braking. Refined diagnostics for optional SPI votes, USB/thermal transitions and late proxy dependencies.
+- Synchronized touch recovery waiters, restored FT3683 mode handling and enabled synchronous touch SPI suspend. Fixed Wi-Fi WoW ordering, recovery on suspend failure and late TWT completions; refined diagnostics.
+- Refined fingerprint module probing, disabled audio codec node handling and Novatek firmware fallback diagnostics. Added local cp2a aconfigd socket flags.
+
+These are source changes, not a statement of what is included in the published OTA ZIPs. A complete build and device validation of all listed functions have not been confirmed.
+
 ## 2026-12-28 — Face unlock and TouchFeature
 
 - Restored the stock trusted VM autostart value and added the OEM VM to the ODM autostart list. MiFace enrollment requires the trusted VM; the previous vendor-only `oemvm` value omitted it.
