@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2027-01-01 — XiaomiParts, charging and device fixes
+
+- Added XiaomiParts pages for performance, CPU and GPU status, RAM/swap/zRAM and a copyable kernel report. The performance page opens Android Battery Saver settings. CPU/GPU and memory diagnostics are read-only.
+- Added a kernel-backed charge limit and live charging status. Lineage Health charging control and bypass use separate MCA votes; enabled SOC limit logging at info level. The limit and bypass behavior still need device testing together.
+- Added a touch sampling tile, touch status and session statistics, and optional synchronization of the touch edge filter with display rotation. Added speaker cleaning, improved the thermal scene app picker and reduced redundant foreground app lookups.
+- Enabled the SystemUI FPS tile with a dedicated DRM counter. Included the signed Wi-Fi regulatory database, selected the Goodix ultrasonic fingerprint module, and switched rear light sensor suppression to the torch monitor property.
+- Moved Novatek files into their respective vendor paths and assigned Leica camera properties to the correct partitions. Adjusted the camera launch GPU hint and disabled the vendor camera cloud BPF property. Updated Dolby profile restoration and the lifecycle of its quick settings tile and effect service.
+
+Kotlin, resources and the changed SELinux rules for the new diagnostics were checked locally. These entries describe source changes; a full build and validation on the phone are still pending.
+
 ## 2026-12-31 — MiFace, audio, kernel and power management
 
 - Configured early trusted VM registration, VM autostart and the MiFace preview aspect ratio. Applied the existing MiFace blob fixup for the non-secure camera and WEAK biometric strength; removed Mink/MIEV permissions added for the secure path. Face enrollment and operation still require device testing.
