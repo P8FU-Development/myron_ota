@@ -12,9 +12,9 @@ ZIP files are hosted at [SourceForge](https://sourceforge.net/projects/poco-f8-u
 
 ## Full changelog
 
-[English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md) · [Updater text](17/changelog/myron.txt)
+[English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
-These documents contain the full development history, including committed changes that have not yet shipped. They do not imply that every listed change is included in the ZIP currently advertised by a feed. The Updater text includes both languages.
+These documents contain the full development history, including committed changes that have not yet shipped. They do not imply that every listed change is included in the ZIP currently advertised by a feed. New Myron builds read the Russian changelog directly in Updater.
 
 ## Select the build variant
 
@@ -34,14 +34,14 @@ The Myron tree defaults to GApps. For Vanilla, set `export WITH_GAPPS=false` **b
 
    The command reads the A/B metadata and payload properties, checks the device and full-package format, hashes the ZIP and writes `17/gapps/myron.json` or `17/vanilla/myron.json`. `--check-remote` compares its size and MD5 with SourceForge's file listing before updating the feed. A failed check leaves the feed untouched. The example filename is illustrative; use your real package.
 
-4. Update `17/changelog/myron.txt` with the changes actually included in that release. Do not copy unbuilt changes into published release notes.
+4. Update the root changelogs and make clear which changes are included in the release and which are still in development.
 5. Review the diff, then commit and push this repository's `main` branch. Publish metadata **after** the ZIP is downloadable.
 
 Updater endpoints:
 
 - [GApps](https://raw.githubusercontent.com/xt0032rus/myron_ota/main/17/gapps/myron.json)
 - [Vanilla](https://raw.githubusercontent.com/xt0032rus/myron_ota/main/17/vanilla/myron.json)
-- [Release notes](https://raw.githubusercontent.com/xt0032rus/myron_ota/main/17/changelog/myron.txt)
+- [Changelog](https://raw.githubusercontent.com/P8FU-Development/myron_ota/main/CHANGELOG.ru.md)
 
 The Myron device tree supplies the matching Updater overlay. The first ROM with this overlay must be installed manually; earlier ROMs still point at the official server. Updater displays only entries whose embedded build timestamp is newer than the installed build. A feed with an older release correctly offers no update.
 
